@@ -25,14 +25,7 @@ Simular um ambiente de rede para praticar configurações, compreender a comunic
 - Implementação de regras de firewall.
 - Controle de tráfego entre segmentos.
 - Configuração de NAT para acesso à internet.
-
-## 🧪 Testes realizados
-
-- Testes de conectividade entre dispositivos.
-- Verificação de comunicação entre VLANs.
-- Testes de bloqueio e liberação de tráfego.
-- Validação das regras de firewall.
-- Testes de acesso à internet.
+- Segmentação de rede dedicada para servidores, com endereçamento IP estático.
 
 ## 🗺️ Topologia do laboratório
 
@@ -54,7 +47,9 @@ Lab_Mikrotik/
 
 O diretório `config/` contém o arquivo de exportação da configuração do MikroTik RouterOS utilizado no laboratório.
 
-O arquivo `.rsc` reúne as configurações de interfaces, VLANs, DHCP, firewall e NAT.
+O arquivo `.rsc` reúne as configurações implementadas de interfaces, VLANs, DHCP, firewall e NAT.
+
+[Visualizar configuração do MikroTik](config/lab-mikrorik.rsc)
 
 ## 📚 Ambiente
 
