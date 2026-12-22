@@ -41,11 +41,12 @@ Simular um ambiente de rede para praticar configurações, compreender a comunic
 ## 📂 Estrutura do projeto
 
 ```text
-mikrotik-network-lab/
+Lab_Mikrotik/
 ├── README.md
-├── docs/
 ├── configs/
+│   └── lab-mikrorik.rsc
 └── images/
+    └── topology.png
 ```
 
 ## 📚 Ambiente
