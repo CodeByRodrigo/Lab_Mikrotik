@@ -36,7 +36,9 @@ Simular um ambiente de rede para praticar configurações, compreender a comunic
 
 ## 🗺️ Topologia
 
-Diagrama da topologia será adicionado.
+## 🗺️ Topologia do laboratório
+
+![Topologia do laboratório](images/topology.png)
 
 ## 📂 Estrutura do projeto
 
