@@ -34,8 +34,6 @@ Simular um ambiente de rede para praticar configurações, compreender a comunic
 - Validação das regras de firewall.
 - Testes de acesso à internet.
 
-## 🗺️ Topologia
-
 ## 🗺️ Topologia do laboratório
 
 ![Topologia do laboratório](images/topology.png)
