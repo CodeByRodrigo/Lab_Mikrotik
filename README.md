@@ -42,12 +42,19 @@ Simular um ambiente de rede para praticar configurações, compreender a comunic
 
 ```text
 Lab_Mikrotik/
-├── README.md
-├── configs/
+├── config/
 │   └── lab-mikrorik.rsc
-└── images/
-    └── topology.png
+├── images/
+│   └── topology.png
+├── LICENSE
+└── README.md
 ```
+
+## ⚙️ Arquivo de configuração
+
+O diretório `config/` contém o arquivo de exportação da configuração do MikroTik RouterOS utilizado no laboratório.
+
+O arquivo `.rsc` reúne as configurações de interfaces, VLANs, DHCP, firewall e NAT.
 
 ## 📚 Ambiente
 
