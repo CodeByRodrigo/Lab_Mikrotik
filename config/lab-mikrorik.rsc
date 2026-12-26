@@ -1,7 +1,8 @@
-# 2026-12-22 17:31:11 by RouterOS 7.25.3
+# 2026-12-26 14:44:05 by RouterOS 7.25.3
 #
 /interface list
 add name=LAN_VLANS
+add comment="Interface de saida para internet" name=WAN
 /ip dhcp-server network
 add address=10.10.10.0/24 dns-server=10.10.10.1 gateway=10.10.10.1
 add address=10.10.20.0/24 dns-server=10.10.20.1 gateway=10.10.20.1
@@ -20,6 +21,7 @@ set ssh available-from=10.10.40.0/24
 set telnet disabled=yes
 set www available-from=10.10.40.0/24 disabled=yes
 set www-ssl available-from=10.10.40.0/24 certificate=webfig disabled=no
+set reverse-proxy disabled=yes
 set winbox available-from=10.10.40.0/24
 set api disabled=yes
 set api-ssl disabled=yes
@@ -43,6 +45,7 @@ add interface=vlan30-rh list=LAN_VLANS
 add interface=vlan40-ti list=LAN_VLANS
 add interface=vlan50-visitantes list=LAN_VLANS
 add interface=vlan60-servidor list=LAN_VLANS
+add interface=ether1 list=WAN
 /ip address
 add address=10.10.10.1/24 interface=vlan10-comercial network=10.10.10.0
 add address=10.10.20.1/24 interface=vlan20-financeiro network=10.10.20.0
@@ -61,8 +64,8 @@ add address-pool=pool50 interface=vlan50-visitantes name=dhcp50
 /ip dns
 set allow-remote-requests=yes servers=1.1.1.1,8.8.8.8
 /ip firewall filter
-add action=accept chain=input comment=Established_Related connection-state=\
-    established,related
+add action=accept chain=input comment=Established_Related_Input \
+    connection-state=established,related
 add action=drop chain=input comment=Drop_Invalid_Input connection-state=\
     invalid
 add action=accept chain=input comment=DHCP dst-port=67 in-interface-list=\
@@ -84,13 +87,19 @@ add action=accept chain=forward comment=Established_Related connection-state=\
     established,related
 add action=drop chain=forward comment=Drop_Invalid_Forward connection-state=\
     invalid
-add action=accept chain=forward comment=Access_Web_all in-interface-list=\
-    LAN_VLANS out-interface=ether1
+add action=accept chain=forward comment=Access_Web_TCP dst-port=443 \
+    in-interface-list=LAN_VLANS out-interface-list=WAN protocol=tcp
+add action=accept chain=forward comment=Access_Web_UDP dst-port=443 \
+    in-interface-list=LAN_VLANS out-interface-list=WAN protocol=udp
+add action=accept chain=forward comment=Access_TI_Vlans in-interface=\
+    vlan40-ti out-interface-list=LAN_VLANS src-address=10.10.40.0/24
 add action=drop chain=forward comment=Deny_Access_Vlan50_For_All_Vlans \
     in-interface=vlan50-visitantes out-interface-list=LAN_VLANS src-address=\
     10.10.50.0/24
+add action=accept chain=forward comment=Allow_ICMP_To_Internet \
+    in-interface-list=LAN_VLANS out-interface-list=WAN protocol=icmp
 add action=drop chain=forward comment=Drop_All_Forward
 /ip firewall nat
-add action=masquerade chain=srcnat out-interface=ether1
+add action=masquerade chain=srcnat out-interface-list=WAN
 /system identity
 set name=MK-LAB
